@@ -11,11 +11,11 @@ let
 in
 pkgs.stdenvNoCC.mkDerivation rec {
   pname = "plannotator-pi-extension";
-  version = "0.28.56";
+  version = "0.29.12";
 
   src = pkgs.fetchurl {
     url = "https://registry.npmjs.org/@plannotator/pi-extension/-/pi-extension-${version}.tgz";
-    hash = "sha256-yzQ2weMa95ogENhwMvUMZuI+nv4UkKtS3ctqaBo4SwU=";
+    hash = "sha256-vmZjsH7k+3Los+Mi15G0odFb/je2i7wlZ9tEHPXbS5g=";
   };
 
   nativeBuildInputs = [

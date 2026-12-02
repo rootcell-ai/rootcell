@@ -12,11 +12,11 @@
 # and symlink the binary into $out/bin so `pi` is on PATH.
 pkgs.stdenv.mkDerivation rec {
   pname = "pi-coding-agent";
-  version = "1.5.0";
+  version = "1.7.0";
 
   src = pkgs.fetchurl {
     url = "https://github.com/earendil-works/pi/releases/download/v${version}/pi-linux-arm64.tar.gz";
-    sha256 = "16hd20ndmm0inhp12p8yb7vsn4bb085kd1ifd1rn8x80hss12msx";
+    sha256 = "094sbinz6v7bxf7zhljfj97iajjassl8bmyc015zp57vj3y9q86d";
   };
 
   # Patch the bundled ELF interpreter to point at glibc inside the Nix

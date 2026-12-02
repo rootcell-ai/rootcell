@@ -207,6 +207,7 @@ test("preserves inspector scroll during rolling range refreshes", async ({ page 
   await expect(page.getByTestId("timeline-row")).toHaveCount(5);
   await page.getByTestId("timeline-row").first().click();
   await expect(page.getByTestId("request-composition")).toBeVisible();
+  await waitForInspectorScrollReset(page);
 
   const beforeRefresh = await page.evaluate(async () => {
     const body = document.querySelector('[data-testid="inspector-scroll-body"]');
@@ -321,6 +322,7 @@ test("keeps scrolled inspector content below the inspector header", async ({ pag
   await page.goto("/?since=0");
   await expect(page.getByTestId("timeline-row")).toHaveCount(5);
   await page.getByTestId("timeline-row").first().click();
+  await waitForInspectorScrollReset(page);
 
   const metrics = await page.evaluate(async () => {
     const header = document.querySelector('[data-testid="inspector-header"]');
@@ -1069,6 +1071,11 @@ test.describe("visual regression screenshots", () => {
     await expect(dialog).toHaveScreenshot("spy-clear-data-dialog.png", SCREENSHOT_OPTIONS);
   });
 });
+
+async function waitForInspectorScrollReset(page: Page): Promise<void> {
+  // Selecting a timeline row resets the inspector's scroll position on the next frame.
+  await page.evaluate(() => new Promise<number>((resolve) => requestAnimationFrame(resolve)));
+}
 
 async function readRangeState(page: Page): Promise<{
   readonly activeButtons: readonly string[];
